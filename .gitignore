@@ -1,6 +1,6 @@
 # Written by Claude Code beside a mod each time it loads
-skills/*/.claude-plugin/types/
-skills/usage-meter/tsconfig.json
+mods/*/.claude-plugin/types/
+mods/*/tsconfig.json
 
 __pycache__/
 *.pyc

@@ -169,7 +169,7 @@ Takes effect in sessions started after this change; restart running ones.
 
 ### usage-meter
 
-[skills/usage-meter](skills/usage-meter/README.md)
+[mods/usage-meter](mods/usage-meter/README.md)
 
 **Problem:** `/usage` and `/context` tell you where you stand, but only when you think to ask.
 
@@ -179,7 +179,7 @@ Solid is what you have used. Shaded is where you are heading by the reset at you
 
 **Why it works this way:** the forecast matters more than the percentage. 50% used is fine the day before a reset and a problem the day after one.
 
-**This one is code, not instructions.** A mod runs inside Claude Code with your permissions. To see what it does before loading it, run `claude plugin validate skills/usage-meter`. It runs `git status` and makes no network or model calls. It lives in `skills/` because Claude Code loads mods from `~/.claude/skills` too.
+**This one is code, not instructions.** A mod runs inside Claude Code with your permissions. To see what it does before loading it, run `claude plugin validate mods/usage-meter`. It runs `git status` and makes no network or model calls.
 
 **Specific to me:** which rows show, and in what order. Both are options in `/config`.
 
@@ -192,11 +192,14 @@ On a new machine:
 ```bash
 git clone https://github.com/bsb808/claude-workbench.git ~/WorkingCopies/claude-workbench
 
-# Skills and the mod
+# Skills
 mkdir -p ~/.claude/skills
-for s in pr-comments pr-replies session-status notifications direct-edit usage-meter; do
+for s in pr-comments pr-replies session-status notifications direct-edit; do
   ln -sfn ~/WorkingCopies/claude-workbench/skills/$s ~/.claude/skills/$s
 done
+
+# Mod: Claude Code loads these from ~/.claude/skills too
+ln -sfn ~/WorkingCopies/claude-workbench/mods/usage-meter ~/.claude/skills/usage-meter
 
 # Review workflow, in every project
 echo '@~/WorkingCopies/claude-workbench/docs/review_workflow.md' >> ~/.claude/CLAUDE.md
