@@ -1,0 +1,17 @@
+{
+  "name": "usage-meter",
+  "version": "0.6.1",
+  "description": "Lines under the prompt: model, folder and git state, then progress bars for plan limits and the context window, split by type",
+  "author": {
+    "name": "Brian Bingham"
+  },
+  "userConfig": {
+    "rows": {
+      "type": "string",
+      "title": "Rows",
+      "description": "Which rows to show, in order, separated by commas: where, limits, context, types",
+      "default": "where,limits,context,types"
+    }
+  },
+  "types": "./types/index.d.ts"
+}

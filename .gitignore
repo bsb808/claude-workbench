@@ -1,0 +1,9 @@
+# Written by Claude Code beside a mod each time it loads
+skills/*/.claude-plugin/types/
+skills/usage-meter/tsconfig.json
+
+__pycache__/
+*.pyc
+
+# Personal Claude Code settings
+.claude/settings.local.json
