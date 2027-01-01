@@ -1,18 +1,17 @@
 # claude-workbench
 
-My working Claude Code setup: my skills, a mod and a review workflow. Take whatever is useful. It is built around my own habits (VSCode, GitHub, mostly Linux), so expect to change things, and I don't promise support.
+My working Claude Code setup: my skills and a mod. Take whatever is useful. It is built around my own habits (VSCode, GitHub, mostly Linux), so expect to change things, and I don't promise support.
 
 **Start with these:**
 
-- [**Review workflow**](#review-workflow): edit a draft in place, leave `% CLAUDE:` notes, and settle everything in one diff.
+- [**review-workflow**](#review-workflow): edit a draft in place, leave `% CLAUDE:` notes, and settle everything in one diff.
 - [**pr-comments**](#pr-comments) and [**pr-replies**](#pr-replies): the two sides of a GitHub code review, done from the editor.
 - [**usage-meter**](#usage-meter): plan limits and context as bars under the prompt.
 
 | | What it does |
 |---|---|
-| **Docs** | |
-| [Review workflow](#review-workflow) | Refine a document with Claude through git diffs |
 | **Skills** | |
+| [review-workflow](#review-workflow) | Refine a document with Claude through git diffs |
 | [pr-comments](#pr-comments) | Turn notes and edits in your checkout into one GitHub review |
 | [pr-replies](#pr-replies) | Answer a reviewer's comments on your PR, one at a time |
 | [session-status](#session-status) | List every Claude Code session on the machine |
@@ -25,11 +24,11 @@ The examples below use made-up projects and numbers.
 
 ---
 
-## Docs
+## Skills
 
-### Review workflow
+### review-workflow
 
-[docs/review_workflow.md](docs/review_workflow.md)
+[skills/review-workflow](skills/review-workflow/SKILL.md) · `/review-workflow` or `PMR`
 
 **Problem:** describing edits to a document in chat is slower than making them, and it is hard to see everything Claude changed.
 
@@ -44,10 +43,6 @@ Say `PMR` ("process my review"). Claude lists every edit and note in order, appl
 **Why it works this way:** git already records exactly what I changed, so my edits are the instructions. One diff at the end takes less attention than a question for every item.
 
 **Specific to me:** the `%` comment character (LaTeX and MATLAB) and VSCode as the diff editor.
-
----
-
-## Skills
 
 ### pr-comments
 
@@ -194,15 +189,12 @@ git clone https://github.com/bsb808/claude-workbench.git ~/WorkingCopies/claude-
 
 # Skills
 mkdir -p ~/.claude/skills
-for s in pr-comments pr-replies session-status notifications direct-edit; do
+for s in review-workflow pr-comments pr-replies session-status notifications direct-edit; do
   ln -sfn ~/WorkingCopies/claude-workbench/skills/$s ~/.claude/skills/$s
 done
 
 # Mod: Claude Code loads these from ~/.claude/skills too
 ln -sfn ~/WorkingCopies/claude-workbench/mods/usage-meter ~/.claude/skills/usage-meter
-
-# Review workflow, in every project
-echo '@~/WorkingCopies/claude-workbench/docs/review_workflow.md' >> ~/.claude/CLAUDE.md
 ```
 
 The links mean that an edit in this repo takes effect in every project.
